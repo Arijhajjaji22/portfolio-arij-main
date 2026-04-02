@@ -1,0 +1,310 @@
+---
+// SecurityGate.astro
+---
+
+<div id="security-gate" class="fixed inset-0 z-[200000] bg-[#050508] font-mono select-none hidden">
+  <!-- Interactive Door Panels -->
+  <div id="gate-l" class="absolute inset-y-0 left-0 w-1/2 bg-[#050508] border-r border-cyan-500/20 transition-transform duration-1000 ease-in-out z-50"></div>
+  <div id="gate-r" class="absolute inset-y-0 right-0 w-1/2 bg-[#050508] border-l border-cyan-500/20 transition-transform duration-1000 ease-in-out z-50"></div>
+
+  <!-- Main Interface -->
+  <div class="absolute inset-0 flex items-center justify-center p-6 z-[60]">
+    <div id="gate-screen" class="max-w-2xl w-full bg-[#0d0d14]/80 backdrop-blur-3xl border border-cyan-500/30 rounded-[2rem] p-10 relative overflow-hidden shadow-[0_0_100px_rgba(0,229,255,0.1)]">
+       
+       <!-- Corner Brackets -->
+       <div class="absolute top-6 left-6 w-12 h-12 border-t-2 border-l-2 border-cyan-500/50 rounded-tl-xl"></div>
+       <div class="absolute top-6 right-6 w-12 h-12 border-t-2 border-r-2 border-cyan-500/50 rounded-tr-xl"></div>
+       <div class="absolute bottom-6 left-6 w-12 h-12 border-b-2 border-l-2 border-cyan-500/50 rounded-bl-xl"></div>
+       <div class="absolute bottom-6 right-6 w-12 h-12 border-b-2 border-r-2 border-cyan-500/50 rounded-br-xl"></div>
+
+       <!-- Header -->
+       <div class="text-center mb-12">
+          <div class="text-[10px] text-cyan-500 uppercase tracking-[0.5em] mb-4">Nexus.Security // Firewall.Level.04</div>
+          <h1 id="gate-title" class="text-2xl md:text-3xl font-black text-white uppercase tracking-tighter glitch-text relative inline-block" data-text="ARIJ HAJJAJI SECURITY PORTAL">ARIJ HAJJAJI SECURITY PORTAL</h1>
+       </div>
+
+       <!-- INITIAL STATE -->
+       <div id="p0-start" class="flex flex-col items-center py-20">
+          <div class="text-xs text-cyan-500 mb-10 animate-pulse tracking-[0.2em]">[ SYSTEM WAITING FOR BIOMETRIC INPUT ]</div>
+          <button id="gate-start-btn" class="group relative px-12 py-6 bg-white/5 border border-cyan-500/50 rounded-2xl flex flex-col items-center gap-4 hover:bg-cyan-500/10 transition-all">
+             <div class="w-16 h-16 rounded-full border border-cyan-500 flex items-center justify-center">
+                <div class="w-4 h-4 rounded-full bg-cyan-500 group-hover:scale-150 transition-transform"></div>
+             </div>
+             <span class="text-[9px] font-black tracking-[0.5em] text-cyan-400">INITIATE_CONTACT</span>
+          </button>
+          <!-- Bypass for testing -->
+          <button id="bypass-gate" class="mt-8 text-[8px] text-gray-700 uppercase tracking-widest hover:text-cyan-500/50 transition-colors">Bypass_Security.exe</button>
+       </div>
+
+       <!-- PHASE 1: BOOT -->
+       <div id="p1-boot" class="hidden space-y-3 text-xs md:text-sm text-cyan-400">
+          <div id="boot-log"></div>
+          <div class="w-full h-1 bg-white/5 relative overflow-hidden mt-6">
+             <div id="boot-bar" class="absolute inset-y-0 left-0 bg-cyan-500 w-0 transition-all duration-300"></div>
+          </div>
+       </div>
+
+       <!-- PHASE 2: SCAN -->
+       <div id="p2-scan" class="hidden flex flex-col items-center">
+          <div class="w-48 h-48 md:w-64 md:h-64 border-2 border-cyan-500/30 rounded-3xl relative overflow-hidden mb-12 bg-black/40 shadow-inner">
+             <div class="absolute inset-x-0 h-1 bg-cyan-400 shadow-[0_0_20px_#00e5ff] scan-line-anim"></div>
+             <!-- Brackets inside cam -->
+             <div class="absolute top-4 left-4 w-4 h-4 border-t border-l border-cyan-500/50"></div>
+             <div class="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-cyan-500/50"></div>
+             <div class="absolute inset-0 flex items-center justify-center opacity-10">
+                <i class="devicon-github-original text-[80px]"></i>
+             </div>
+          </div>
+          <div id="scan-log" class="w-full space-y-2 text-[10px] md:text-xs text-center text-cyan-600"></div>
+       </div>
+
+       <!-- PHASE 3: CHALLENGE -->
+       <div id="p3-challenge" class="hidden text-center">
+          <div id="ch-title" class="text-xs uppercase tracking-widest text-white mb-10 opacity-60">Identity Verification Required</div>
+          
+          <!-- Challenge A: Simple Keypress -->
+          <div id="ch-a" class="hidden flex flex-col items-center gap-8">
+             <p class="text-sm">Tap exactly <span class="text-cyan-400 font-bold">3 times</span></p>
+             <button id="ch-tap-btn" class="w-32 h-32 rounded-full border-2 border-cyan-500/30 flex items-center justify-center text-4xl font-black text-white hover:bg-cyan-500/10 transition-colors">0</button>
+             <div id="ch-msg-a" class="text-[10px] text-red-500 h-4"></div>
+          </div>
+
+          <!-- Challenge B: Counter -->
+          <div id="ch-b" class="hidden flex flex-col items-center gap-8">
+             <p class="text-sm">Click exactly <span class="text-cyan-400 font-bold">7 times</span></p>
+             <button id="ch-btn" class="w-32 h-32 rounded-full border-2 border-cyan-500 flex items-center justify-center text-4xl font-black text-white hover:bg-cyan-500/10 transition-colors">0</button>
+             <div id="ch-msg-b" class="text-[10px] text-red-500 h-4"></div>
+          </div>
+
+          <!-- Challenge C: Slider -->
+          <div id="ch-c" class="hidden flex flex-col items-center gap-8">
+             <p class="text-sm">Set to exactly <span class="text-cyan-400 font-bold">42%</span></p>
+             <div class="relative w-64 h-12 flex items-center">
+                <input type="range" id="ch-slider" min="0" max="100" value="0" class="w-full h-1 bg-white/5 appearance-none cursor-pointer range-thumb-cyan" />
+                <div id="ch-val" class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-cyan-500">0%</div>
+             </div>
+             <div id="ch-hint-c" class="text-[10px] text-white/20 opacity-0 transition-opacity">(hint: just let go at the right time)</div>
+          </div>
+
+          <button id="ch-submit" class="mt-12 px-10 py-4 border-2 border-cyan-500 text-cyan-400 text-xs font-black uppercase tracking-[0.3em] hover:bg-cyan-500 hover:text-black transition-all">Verify Handshake</button>
+       </div>
+
+       <!-- PHASE 4: RESULT -->
+       <div id="p4-result" class="hidden text-center py-10 relative">
+          <!-- Classified Stamp -->
+          <div class="absolute top-0 right-0 border-4 border-red-600/50 text-red-600/50 px-6 py-2 rounded-xl rotate-12 text-3xl font-black font-syne pointer-events-none opacity-40 z-0">CLASSIFIED</div>
+          
+          <div class="relative inline-block mb-10 z-10">
+             <div class="absolute -inset-4 border border-cyan-500/20 rounded-2xl"></div>
+             <div id="res-type" class="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter shimmer-text">--</div>
+          </div>
+          <p id="res-msg" class="text-xs md:text-sm text-gray-500 max-w-sm mx-auto mb-16 leading-relaxed relative z-10"></p>
+          <button id="enter-nexus" class="w-full py-6 bg-cyan-500 text-black font-black uppercase tracking-[0.5em] text-xs md:text-sm rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(0,229,255,0.4)] animate-pulse relative z-10">ENTER THE NEXUS</button>
+       </div>
+
+    </div>
+  </div>
+
+  <!-- Global Scan Overlay -->
+  <div class="absolute inset-0 pointer-events-none opacity-[0.03] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,118,0.06))] bg-[size:100%_2px,3px_100%]"></div>
+  <div class="absolute inset-0 pointer-events-none box-shadow-[inset_0_0_100px_rgba(0,0,0,1)]"></div>
+</div>
+
+<style>
+  #security-gate { cursor: default !important; }
+  #security-gate * { cursor: default !important; }
+  .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0.8; }
+  .glitch-text::before { color: #0ff; z-index: -1; animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite; }
+  .glitch-text::after { color: #f0f; z-index: -2; animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) reverse both infinite; }
+  @keyframes glitch { 0% { transform: translate(0); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(-2px, -2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(2px, -2px); } 100% { transform: translate(0); } }
+
+  .scan-line-anim { animation: scan-v 3s linear infinite; }
+  @keyframes scan-v { from { top: 0%; } to { top: 100%; } }
+
+  .range-thumb-cyan::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #00e5ff; box-shadow: 0 0 10px #00e5ff; cursor: pointer; border: 2px solid white; }
+
+  .shimmer-text { background: linear-gradient(90deg, #fff, #00e5ff, #fff); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; }
+  @keyframes shine { to { background-position: 200% center; } }
+</style>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script is:inline>
+  (function() {
+    const gate = document.getElementById('security-gate');
+    const startBtn = document.getElementById('gate-start-btn');
+    const p0 = document.getElementById('p0-start');
+    const p1 = document.getElementById('p1-boot');
+    const p2 = document.getElementById('p2-scan');
+    const p3 = document.getElementById('p3-challenge');
+    const p4 = document.getElementById('p4-result');
+    const bootLog = document.getElementById('boot-log');
+    const bootBar = document.getElementById('boot-bar');
+    const scanLog = document.getElementById('scan-log');
+
+    // 1. Storage Check
+    if (localStorage.getItem('nexus_gate_passed')) {
+       gate.style.display = 'none';
+       return;
+    }
+    
+    gate.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+
+    // Speech
+    const voice = (txt) => {
+       try {
+          const u = new SpeechSynthesisUtterance(txt);
+          u.rate = 1.1; u.pitch = 0.8;
+          window.speechSynthesis.speak(u);
+       } catch(e) {}
+    };
+
+    // START EVENT
+    startBtn.addEventListener('click', () => {
+       p0.classList.add('hidden');
+       p1.classList.remove('hidden');
+       voice("Intruder detected. Please verify identity.");
+       runBoot();
+    });
+
+    // Bypass
+    document.getElementById('bypass-gate').addEventListener('click', () => {
+       p0.classList.add('hidden');
+       finishGate();
+    });
+
+    // ── PHASE 1: BOOT ──
+    let bootLines = [
+       "NEXUS v2.026 INITIALIZING...",
+       "Nexus core stable.",
+       "Hardware: [ OK ]",
+       "Network: [ FAIL ]",
+       "Alert: Visual inspection required."
+    ];
+    let bIdx = 0;
+    const runBoot = () => {
+       if (bIdx < bootLines.length) {
+          const d = document.createElement('div');
+          d.textContent = `> ${bootLines[bIdx++]}`;
+          bootLog.appendChild(d);
+          bootBar.style.width = (bIdx / bootLines.length * 100) + '%';
+          setTimeout(runBoot, 200);
+       } else {
+          setTimeout(() => { p1.classList.add('hidden'); p2.classList.remove('hidden'); runScan(); }, 500);
+       }
+    };
+
+    // ── PHASE 2: SCAN ──
+    const scanLines = [
+       "Detecting carbon-based lifeform... ✓",
+       "Checking GitHub activity... ✓",
+       "Measuring caffeine dependency... HIGH ✓",
+       "Verifying developer mindset... 98% ✓",
+       "Analyzing browser history... Redacted. ✓"
+    ];
+    let sIdx = 0;
+    const runScan = () => {
+       if (sIdx < scanLines.length) {
+          const d = document.createElement('div');
+          d.textContent = scanLines[sIdx++];
+          scanLog.appendChild(d);
+          setTimeout(runScan, 250);
+       } else {
+          const d = document.createElement('div');
+          d.className = "text-white font-black mt-4";
+          d.textContent = "HUMAN CONFIRMED.";
+          scanLog.appendChild(d);
+          setTimeout(() => { p2.classList.add('hidden'); p3.classList.remove('hidden'); setupChallenge(); }, 800);
+       }
+    };
+
+    // ── PHASE 3: CHALLENGE ──
+    const challenges = ['a', 'b', 'c'];
+    const chosen = challenges[Math.floor(Math.random() * challenges.length)];
+    const chSubmit = document.getElementById('ch-submit');
+
+    const setupChallenge = () => {
+       document.getElementById(`ch-${chosen}`).classList.remove('hidden');
+       
+       if (chosen === 'b') {
+          const btn = document.getElementById('ch-btn');
+          const msg = document.getElementById('ch-msg-b');
+          let count = 0;
+          btn.onclick = () => {
+             count++;
+             btn.textContent = count;
+             if (count > 7) { 
+                count = 0; btn.textContent = 0; 
+                msg.textContent = "We said 7. Starting over."; 
+                setTimeout(() => msg.textContent = "", 2000);
+             }
+          };
+          chSubmit.onclick = () => { if(count === 7) finishGate(); else msg.textContent = "Identity mismatch. Reset."; };
+       }
+       
+       if (chosen === 'a') {
+          const btn = document.getElementById('ch-tap-btn');
+          const msg = document.getElementById('ch-msg-a');
+          let count = 0;
+          btn.onclick = () => {
+             count++;
+             btn.textContent = count;
+             if (count > 3) {
+                count = 0; btn.textContent = 0;
+                msg.textContent = "We said 3. Try again.";
+                setTimeout(() => msg.textContent = "", 2000);
+             }
+          };
+          chSubmit.onclick = () => { if(count === 3) finishGate(); else msg.textContent = "Exactly 3 taps required."; };
+       }
+
+       if (chosen === 'c') {
+          const s = document.getElementById('ch-slider');
+          const v = document.getElementById('ch-val');
+          const hint = document.getElementById('ch-hint-c');
+          setTimeout(() => hint.style.opacity = '1', 5000);
+          
+          let drift = true;
+          s.oninput = () => { v.textContent = s.value + "%"; if(parseInt(s.value) === 42) drift = false; };
+          
+          // Slider drift Logic: on mousemove, if not 42, move it randomly
+          s.onmousemove = (e) => {
+             if (drift && Math.random() > 0.8) {
+                s.value = Math.max(0, Math.min(100, parseInt(s.value) + (Math.random() - 0.5) * 10));
+                v.textContent = s.value + "%";
+             }
+          };
+          chSubmit.onclick = () => { if(parseInt(s.value) === 42) finishGate(); else s.style.background = 'rgba(255,0,0,0.2)'; };
+       }
+    };
+
+    // ── PHASE 4: RESULT ──
+    const personTypes = [
+       { t: "RECRUITER", m: "Welcome. Please find my skills more impressive than my social life." },
+       { t: "DEVELOPER", m: "Checking the console? I see you. Stay for a while." },
+       { t: "LOST PERSON", m: "The exit is not here. But stay, it's cozy in the nexus." },
+       { t: "COFFEE ENJOYER", m: "I have a few pods left. Let's look at some code." }
+    ];
+
+    const finishGate = () => {
+       p3.classList.add('hidden');
+       p4.classList.remove('hidden');
+       const res = personTypes[Math.floor(Math.random() * personTypes.length)];
+       document.getElementById('res-type').textContent = res.t;
+       document.getElementById('res-msg').textContent = res.m;
+       
+       if (typeof confetti !== 'undefined') {
+          confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#00e5ff', '#ffffff'] });
+       }
+       
+       document.getElementById('enter-nexus').onclick = () => {
+          document.getElementById('gate-l').style.transform = 'translateX(-100%)';
+          document.getElementById('gate-r').style.transform = 'translateX(100%)';
+          document.getElementById('gate-screen').style.opacity = '0';
+          localStorage.setItem('nexus_gate_passed', 'true');
+          setTimeout(() => { gate.style.display = 'none'; document.body.style.overflow = 'auto'; }, 1000);
+       };
+    };
+
+  })();
+</script>

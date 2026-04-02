@@ -1,0 +1,307 @@
+---
+const innerOrbit = [
+  { name: "Spring Boot", class: "devicon-spring-plain colored", glow: "#6DB33F" },
+  { name: "Angular", class: "devicon-angularjs-plain colored", glow: "#DD0031" },
+  { name: ".NET Core", class: "devicon-dotnetcore-plain colored", glow: "#512BD4" },
+  { name: "React", class: "devicon-react-original colored", glow: "#61DAFB" },
+  { name: "Node.js", class: "devicon-nodejs-plain colored", glow: "#339933" },
+  { name: "Docker", class: "devicon-docker-plain colored", glow: "#2496ED" },
+];
+
+const midOrbit = [
+  { name: "Java", class: "devicon-java-plain colored", glow: "#ED8B00" },
+  { name: "C#", class: "devicon-csharp-plain colored", glow: "#239120" },
+  { name: "TypeScript", class: "devicon-typescript-plain colored", glow: "#3178C6" },
+  { name: "PostgreSQL", class: "devicon-postgresql-plain colored", glow: "#336791" },
+  { name: "MySQL", class: "devicon-mysql-plain colored", glow: "#4479A1" },
+  { name: "MongoDB", class: "devicon-mongodb-plain colored", glow: "#47A248" },
+  { name: "Python", class: "devicon-python-plain colored", glow: "#3776AB" },
+  { name: "PHP", class: "devicon-php-plain colored", glow: "#777BB4" },
+];
+
+const outerOrbit = [
+  { name: "Jenkins", class: "devicon-jenkins-plain colored", glow: "#D24939" },
+  { name: "GitHub Actions", class: "devicon-githubactions-plain colored", glow: "#2088FF" },
+  { name: "Apache Kafka", class: "devicon-apachekafka-original colored", glow: "#ffffff" },
+  { name: "Redis", class: "devicon-redis-plain colored", glow: "#DC382D" },
+  { name: "Git", class: "devicon-git-plain colored", glow: "#F05032" },
+  { name: "Prometheus", class: "devicon-prometheus-original colored", glow: "#E6522C" },
+];
+---
+
+<section id="about" class="py-40 relative bg-[#050508]" style="overflow: visible;">
+
+  <div class="absolute inset-0 opacity-[0.03] pointer-events-none overflow-hidden"
+    style="background-size:40px 40px;background-image:linear-gradient(45deg,#00e5ff 1px,transparent 1px),linear-gradient(-45deg,#00e5ff 1px,transparent 1px);">
+  </div>
+  <div style="position:absolute;top:10%;left:5%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,255,0.04) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:15%;right:5%;width:350px;height:350px;background:radial-gradient(circle,rgba(167,139,250,0.04) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div class="container mx-auto px-6 relative z-10">
+
+    <!-- HEADER -->
+    <div class="flex flex-col items-center mb-20 reveal">
+      <div class="flex items-center gap-3 mb-4">
+        <div style="width:40px;height:1px;background:linear-gradient(to right,transparent,#00e5ff);"></div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.4em;font-weight:700;">Neural_Core_Mapping</span>
+        <div style="width:40px;height:1px;background:linear-gradient(to left,transparent,#00e5ff);"></div>
+      </div>
+      <h2 class="font-syne font-black uppercase tracking-tighter italic text-center" style="font-size:clamp(2rem,5vw,3.5rem);line-height:1;">
+        ABOUT <span class="gradient-text italic">ARIJ</span>
+      </h2>
+    </div>
+
+    <!-- MAIN 2-COL -->
+    <div class="flex flex-col lg:flex-row gap-16 xl:gap-20 items-center">
+
+      <!-- LEFT: ORBIT -->
+      <div class="lg:w-1/2 flex items-center justify-center reveal">
+        <div id="orbit-root" class="relative flex items-center justify-center"
+          style="width:460px;height:460px;flex-shrink:0;">
+          <div style="position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,255,255,0.04);pointer-events:none;"></div>
+          <div style="position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,0.04);pointer-events:none;"></div>
+          <div style="position:absolute;width:440px;height:440px;border-radius:50%;border:1px solid rgba(255,255,255,0.04);pointer-events:none;"></div>
+
+          <div style="position:relative;z-index:30;width:120px;height:120px;">
+            <div id="radar-ring" style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,229,255,0.4);pointer-events:none;"></div>
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid rgba(0,229,255,0.5);background:radial-gradient(circle at center,#0d0d14 0%,#050508 100%);box-shadow:0 0 40px rgba(0,229,255,0.2),inset 0 0 20px rgba(0,229,255,0.08);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+              <div id="scanline-el" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(0,229,255,0.04),transparent);"></div>
+              <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:1.2rem;color:#00e5ff;letter-spacing:-0.05em;">&lt;AH/&gt;</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+                <div style="width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pulse 2s infinite;"></div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(74,222,128,0.7);text-transform:uppercase;letter-spacing:0.15em;">available</span>
+              </div>
+              <div id="orbit-label" style="font-family:'JetBrains Mono',monospace;font-size:8px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.15em;margin-top:4px;transition:all 0.3s;">SYS_ACTIVE</div>
+            </div>
+          </div>
+
+          {innerOrbit.map((t) => (
+            <div class="orbit-icon inner-icon" data-tech={t.name}
+              style={`position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#0d0d14;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.3s,box-shadow 0.3s;z-index:20;--glow:${t.glow};`}>
+              <i class={t.class} style="font-size:16px;position:relative;z-index:2;"></i>
+            </div>
+          ))}
+          {midOrbit.map((t) => (
+            <div class="orbit-icon mid-icon" data-tech={t.name}
+              style={`position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#0d0d14;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.3s,box-shadow 0.3s;z-index:20;--glow:${t.glow};`}>
+              <i class={t.class} style="font-size:14px;position:relative;z-index:2;"></i>
+            </div>
+          ))}
+          {outerOrbit.map((t) => (
+            <div class="orbit-icon outer-icon" data-tech={t.name}
+              style={`position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#0d0d14;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.3s,box-shadow 0.3s;z-index:20;--glow:${t.glow};`}>
+              <i class={t.class} style="font-size:11px;position:relative;z-index:2;"></i>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- RIGHT: BIO + TERMINAL -->
+      <div class="lg:w-1/2 flex flex-col gap-8 reveal">
+
+        <!-- NAME BADGE -->
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;border:1px solid rgba(0,229,255,0.2);background:rgba(0,229,255,0.04);margin-bottom:16px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;display:inline-block;animation:pulse 2s infinite;"></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4ade80;text-transform:uppercase;letter-spacing:0.3em;">Available for hire</span>
+          </div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(1.3rem,2.5vw,1.8rem);color:#fff;line-height:1.1;margin:0 0 8px;">
+            Arij Hajjaji
+          </h3>
+          <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.2em;margin:0;">
+            Full Stack Engineer &nbsp;·&nbsp; Tunis, Tunisia
+          </p>
+        </div>
+
+        <!-- BIO -->
+        <div style="position:relative;padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.02);overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(to bottom,#00e5ff,#a78bfa);"></div>
+          <p style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9ca3af;line-height:1.85;margin:0;">
+            Junior Software Engineer passionate about building <span style="color:#fff;">scalable web applications</span> with Spring Boot, Angular &amp; .NET. I turn ideas into <span style="color:#00e5ff;">clean, efficient code</span> and automate workflows to make systems smarter. Also exploring <span style="color:#a78bfa;">artificial intelligence</span> to simplify complex processes.
+          </p>
+        </div>
+
+        <!-- TERMINAL -->
+        <div id="terminal-box" style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);background:#0a0a0f;">
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:#0d0d14;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57;display:inline-block;"></span>
+            <span style="width:11px;height:11px;border-radius:50%;background:#febc2e;display:inline-block;"></span>
+            <span style="width:11px;height:11px;border-radius:50%;background:#28c840;display:inline-block;"></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4b5563;margin-left:8px;letter-spacing:0.1em;">arij@portfolio:~</span>
+          </div>
+          <div id="terminal-body" style="padding:20px 22px;min-height:180px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.8;color:#9ca3af;">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;">
+              <span style="color:#4ade80;">arij@portfolio</span><span style="color:#6b7280;">:</span><span style="color:#00e5ff;">~</span><span style="color:#6b7280;">&nbsp;$&nbsp;</span><span id="cmd-line"></span><span id="cursor-cmd" style="display:inline-block;width:8px;height:14px;background:#00e5ff;vertical-align:middle;margin-left:1px;animation:blink 1s step-end infinite;"></span>
+            </div>
+            <div id="terminal-output" style="margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex items-center gap-4 flex-wrap">
+          <a href="#contact" style="padding:9px 20px;border-radius:9999px;border:1px solid rgba(0,229,255,0.3);background:rgba(0,229,255,0.05);font-family:'JetBrains Mono',monospace;font-size:10px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.3em;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='#00e5ff';this.style.color='#000';" onmouseout="this.style.background='rgba(0,229,255,0.05)';this.style.color='#00e5ff';">
+            Initiate_Sync →
+          </a>
+          <a href="https://github.com/Arijhajjaji22" target="_blank" style="padding:9px 20px;border-radius:9999px;border:1px solid rgba(255,255,255,0.1);background:transparent;font-family:'JetBrains Mono',monospace;font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.3em;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.3)';this.style.color='#fff';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.color='#9ca3af';">
+            GitHub_Lab
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes radar-exp {
+    0%  { transform: scale(1); opacity: 0; }
+    10% { opacity: 0.6; }
+    100%{ transform: scale(3); opacity: 0; }
+  }
+  @keyframes scanline-sweep {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  #radar-ring  { animation: radar-exp 3s cubic-bezier(0.2,0,0.2,1) infinite; }
+  #scanline-el { animation: scanline-sweep 3s linear infinite; }
+
+  .orbit-icon:hover {
+    border-color: var(--glow) !important;
+    box-shadow: 0 0 20px var(--glow), 0 0 6px var(--glow);
+    transform: var(--orbit-transform, translate(0,0)) scale(1.2) !important;
+  }
+</style>
+
+<script is:inline>
+(function () {
+
+  /* ── ORBIT ─────────────────────────── */
+  const inners = document.querySelectorAll('.inner-icon');
+  const mids   = document.querySelectorAll('.mid-icon');
+  const outers = document.querySelectorAll('.outer-icon');
+  const label  = document.getElementById('orbit-label');
+  let aIn = 0, aMid = 0, aOut = 0;
+  const rIn = 115, rMid = 170, rOut = 220;
+
+  function tick() {
+    inners.forEach((el, i) => {
+      const rad = ((aIn + (360 / inners.length) * i) * Math.PI) / 180;
+      el.style.setProperty('--orbit-transform', `translate(${Math.cos(rad)*rIn}px,${Math.sin(rad)*rIn}px)`);
+      el.style.transform = `translate(${Math.cos(rad)*rIn}px,${Math.sin(rad)*rIn}px)`;
+    });
+    mids.forEach((el, i) => {
+      const rad = ((-aMid + (360 / mids.length) * i) * Math.PI) / 180;
+      el.style.setProperty('--orbit-transform', `translate(${Math.cos(rad)*rMid}px,${Math.sin(rad)*rMid}px)`);
+      el.style.transform = `translate(${Math.cos(rad)*rMid}px,${Math.sin(rad)*rMid}px)`;
+    });
+    outers.forEach((el, i) => {
+      const rad = ((aOut + (360 / outers.length) * i) * Math.PI) / 180;
+      el.style.setProperty('--orbit-transform', `translate(${Math.cos(rad)*rOut}px,${Math.sin(rad)*rOut}px)`);
+      el.style.transform = `translate(${Math.cos(rad)*rOut}px,${Math.sin(rad)*rOut}px)`;
+    });
+    aIn += 0.35; aMid += 0.18; aOut += 0.09;
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  document.querySelectorAll('.orbit-icon').forEach(el => {
+    el.addEventListener('mouseenter', () => { if (label) label.textContent = el.dataset.tech.toUpperCase(); });
+    el.addEventListener('mouseleave', () => { if (label) label.textContent = 'SYS_ACTIVE'; });
+  });
+
+  /* ── TERMINAL ───────────────────────── */
+  const cmdEl    = document.getElementById('cmd-line');
+  const cursorEl = document.getElementById('cursor-cmd');
+  const outputEl = document.getElementById('terminal-output');
+
+  const sessions = [
+    {
+      cmd: 'cat profile.json',
+      lines: [
+        '{',
+        '  <span style="color:#a78bfa">"name"</span>:     <span style="color:#4ade80">"Arij Hajjaji"</span>,',
+        '  <span style="color:#a78bfa">"role"</span>:     <span style="color:#4ade80">"Full Stack Engineer"</span>,',
+        '  <span style="color:#a78bfa">"location"</span>: <span style="color:#4ade80">"Tunis, Tunisia"</span>,',
+        '  <span style="color:#a78bfa">"stack"</span>:    <span style="color:#00e5ff">["Spring Boot", "Angular", ".NET"]</span>,',
+        '  <span style="color:#a78bfa">"focus"</span>:    <span style="color:#4ade80">"AI + Microservices"</span>,',
+        '  <span style="color:#a78bfa">"available"</span>: <span style="color:#f97316">true</span>',
+        '}',
+      ]
+    },
+    {
+      cmd: 'ls ./strengths',
+      lines: [
+        '<span style="color:#00e5ff">distributed-systems/</span>   <span style="color:#4ade80">ai-integration/</span>',
+        '<span style="color:#a78bfa">devops-pipelines/</span>   <span style="color:#fb923c">clean-architecture/</span>',
+        '<span style="color:#00e5ff">microservices/</span>   <span style="color:#4ade80">real-time-apps/</span>',
+      ]
+    },
+    {
+      cmd: 'echo $CURRENTLY_BUILDING',
+      lines: [
+        '<span style="color:#4ade80">Aura</span>     — AI assistant · Spring AI · RAG · PGVector',
+        '<span style="color:#a78bfa">TaskFlow</span> — Kanban app · Kafka · GraphQL · Keycloak',
+      ]
+    },
+  ];
+
+  let sIdx = 0;
+
+  function runSession(s) {
+    outputEl.innerHTML = '';
+    cmdEl.textContent  = '';
+    cursorEl.style.display = 'inline-block';
+
+    let ci = 0;
+    const typeCmd = setInterval(() => {
+      cmdEl.textContent += s.cmd[ci++];
+      if (ci >= s.cmd.length) {
+        clearInterval(typeCmd);
+        cursorEl.style.display = 'none';
+        let li = 0;
+        const printLine = () => {
+          if (li >= s.lines.length) {
+            setTimeout(() => {
+              sIdx = (sIdx + 1) % sessions.length;
+              const promptDiv = document.createElement('div');
+              promptDiv.style.marginTop = '10px';
+              promptDiv.innerHTML = '<span style="color:#4ade80">arij@portfolio</span><span style="color:#6b7280">:</span><span style="color:#00e5ff">~</span><span style="color:#6b7280"> $ </span>';
+              outputEl.appendChild(promptDiv);
+              setTimeout(() => runSession(sessions[sIdx]), 400);
+            }, 2600);
+            return;
+          }
+          const div = document.createElement('div');
+          div.innerHTML = s.lines[li];
+          div.style.cssText = 'color:#9ca3af;opacity:0;transform:translateY(4px);transition:all 0.22s ease;';
+          outputEl.appendChild(div);
+          requestAnimationFrame(() => { div.style.opacity='1'; div.style.transform='translateY(0)'; });
+          li++;
+          setTimeout(printLine, 100);
+        };
+        setTimeout(printLine, 180);
+      }
+    }, 52);
+  }
+
+  const termObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      setTimeout(() => runSession(sessions[0]), 500);
+      termObs.disconnect();
+    }
+  }, { threshold: 0.3 });
+
+  const termBox = document.getElementById('terminal-box');
+  if (termBox) termObs.observe(termBox);
+
+})();
+</script>

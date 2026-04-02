@@ -1,0 +1,174 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Home from "@/components/home.astro";
+import About from "@/components/about.astro";
+import Journey from "@/components/journey.astro";
+import Experience from "@/components/experience.astro";
+import Projects from "@/components/projects.astro";
+import FunStats from "@/components/funStats.astro";
+import Manifesto from "@/components/manifesto.astro";
+import Calculator from "@/components/calculator.astro";
+import Contact from "@/components/contact.astro";
+import Footer from "@/components/footer.astro";
+import Achievements from "@/components/Achievements.astro";
+---
+
+<Layout title="Arij Hajjaji – Full Stack Engineer | Spring Boot · Angular · .NET">
+  <Nav />
+  <Home />
+  <!-- Hero → About -->
+  <div class="morph-divider morph-divider--waveform" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <g class="md-wave">
+        <path d="M0,40 C120,10 240,70 360,40 C480,10 600,70 720,40 C840,10 960,70 1080,40 C1200,10 1320,70 1440,40"
+          fill="none" stroke="rgba(0,229,255,0.85)" stroke-width="2" stroke-linecap="round" />
+        <path d="M0,48 C120,18 240,78 360,48 C480,18 600,78 720,48 C840,18 960,78 1080,48 C1200,18 1320,78 1440,48"
+          fill="none" stroke="rgba(123,47,247,0.45)" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+      <rect x="0" y="60" width="1440" height="2" fill="rgba(0,229,255,0.35)" class="scan" />
+    </svg>
+  </div>
+  <About />
+  <!-- About → FunStats -->
+  <div class="morph-divider morph-divider--circuit" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 L60,40 L60,20 L120,20 L120,60 L180,60 L180,30 L240,30 L240,50 L300,50 L300,25 L360,25 L360,55 L420,55 L420,35 L480,35 L480,45 L540,45 L540,15 L600,15 L600,65 L660,65 L660,40 L720,40 L720,20 L780,20 L780,60 L840,60 L840,30 L900,30 L900,50 L960,50 L960,25 L1020,25 L1020,55 L1080,55 L1080,35 L1140,35 L1140,45 L1200,45 L1200,15 L1260,15 L1260,65 L1320,65 L1320,40 L1380,40 L1380,20 L1440,20"
+        fill="none" stroke="rgba(0,229,255,0.75)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8" class="circuit-path"/>
+    </svg>
+  </div>
+  
+  <FunStats />
+  <!-- FunStats → Journey -->
+  <div class="morph-divider morph-divider--datastream" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <g class="stream">
+        <line x1="0" y1="40" x2="1440" y2="40" stroke="rgba(0,229,255,0.25)" stroke-width="2" />
+        {Array.from({ length: 32 }).map((_, i) => (
+          <circle cx={(i * 50)} cy={20 + ((i % 3) * 20)} r="2.2" fill="rgba(0,229,255,0.95)" />
+        ))}
+      </g>
+    </svg>
+  </div>
+  <Journey />
+  <!-- Journey → Experience -->
+  <div class="morph-divider morph-divider--glitch-scan" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <rect x="0" y="0" width="1440" height="80" fill="rgba(0,0,0,0)" />
+      <g class="scanlines">
+        <rect x="0" y="38" width="1440" height="6" fill="rgba(0,229,255,0.22)" />
+        <rect x="0" y="44" width="1440" height="2" fill="rgba(123,47,247,0.18)" />
+      </g>
+    </svg>
+  </div>
+  <Experience />
+  <!-- Experience → Projects -->
+  <div class="morph-divider morph-divider--origami" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <g class="fold">
+        <polygon points="220,80 320,40 420,80" fill="rgba(0,229,255,0.18)" stroke="rgba(0,229,255,0.65)" stroke-width="1.5"/>
+        <polygon points="520,80 620,35 720,80" fill="rgba(123,47,247,0.14)" stroke="rgba(123,47,247,0.55)" stroke-width="1.5"/>
+        <polygon points="820,80 920,40 1020,80" fill="rgba(0,229,255,0.14)" stroke="rgba(0,229,255,0.55)" stroke-width="1.5"/>
+        <polygon points="1120,80 1220,35 1320,80" fill="rgba(123,47,247,0.12)" stroke="rgba(123,47,247,0.50)" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <Projects />
+  <!-- Projects → Manifesto -->
+  <div class="morph-divider morph-divider--dna" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <g class="helix">
+        <path d="M0,40 C120,10 240,70 360,40 C480,10 600,70 720,40 C840,10 960,70 1080,40 C1200,10 1320,70 1440,40"
+          fill="none" stroke="rgba(0,229,255,0.75)" stroke-width="2" stroke-linecap="round" />
+        <path d="M0,40 C120,70 240,10 360,40 C480,70 600,10 720,40 C840,70 960,10 1080,40 C1200,70 1320,10 1440,40"
+          fill="none" stroke="rgba(123,47,247,0.55)" stroke-width="2" stroke-linecap="round" />
+        {Array.from({ length: 16 }).map((_, i) => (
+          <path d={`M${i * 90 + 60},40 C${i * 90 + 80},${28 + (i % 2) * 14} ${i * 90 + 100},${28 + ((i + 1) % 2) * 14} ${i * 90 + 120},40`}
+            fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+        ))}
+      </g>
+    </svg>
+  </div>
+    <Achievements /> 
+  <Manifesto />
+  <Calculator />
+  <Contact />
+  <Footer />
+</Layout>
+
+<style>
+  .morph-divider{
+    height:80px;
+    width:100%;
+    position:relative;
+    pointer-events:none;
+    opacity:0.28;
+  }
+  .morph-divider svg{ width:100%; height:100%; display:block; }
+  .morph-divider--waveform .md-wave{
+    transform-origin:center;
+    animation: waveformOsc 6.5s ease-in-out infinite;
+  }
+  @keyframes waveformOsc{
+    0%{ transform: translateX(0) }
+    50%{ transform: translateX(12px) }
+    100%{ transform: translateX(0) }
+  }
+  .morph-divider--waveform .scan{
+    animation: scanFlicker 3s linear infinite;
+    opacity:0.6;
+  }
+  @keyframes scanFlicker{
+    0%{ opacity:0.2 }
+    40%{ opacity:0.75 }
+    60%{ opacity:0.35 }
+    100%{ opacity:0.2 }
+  }
+
+  .morph-divider--circuit .circuit-path{
+    animation: circuitDash 3.6s linear infinite;
+  }
+  @keyframes circuitDash{
+    from{ stroke-dashoffset:0; }
+    to{ stroke-dashoffset:220; }
+  }
+
+  .morph-divider--datastream .stream{
+    animation: streamMove 5s linear infinite;
+  }
+  @keyframes streamMove{
+    0%{ transform: translateX(-60px); opacity:0.85 }
+    65%{ opacity:0.6 }
+    100%{ transform: translateX(60px); opacity:0.85 }
+  }
+
+  .morph-divider--glitch-scan .scanlines{
+    animation: glitchScan 2.7s steps(2) infinite;
+  }
+  @keyframes glitchScan{
+    0%{ transform: translateY(0); opacity:0.35 }
+    25%{ transform: translateY(-1px); opacity:0.75 }
+    50%{ transform: translateY(1px); opacity:0.45 }
+    75%{ transform: translateY(-2px); opacity:0.7 }
+    100%{ transform: translateY(0); opacity:0.35 }
+  }
+
+  .morph-divider--origami .fold{
+    transform-origin:center;
+    animation: origamiFold 4s ease-in-out infinite;
+  }
+  @keyframes origamiFold{
+    0%{ transform: translateY(0) scaleY(1); }
+    35%{ transform: translateY(-2px) scaleY(0.92); }
+    70%{ transform: translateY(1px) scaleY(1.04); }
+    100%{ transform: translateY(0) scaleY(1); }
+  }
+
+  .morph-divider--dna .helix{
+    animation: dnaTwist 6s linear infinite;
+  }
+  @keyframes dnaTwist{
+    from{ transform: translateX(0) }
+    to{ transform: translateX(24px) }
+  }
+</style>

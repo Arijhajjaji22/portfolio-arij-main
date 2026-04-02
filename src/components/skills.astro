@@ -1,0 +1,187 @@
+---
+const skillGroups = [
+  {
+    label: "Backend",
+    color: "cyan",
+    skills: [
+      { name: "Spring Boot", level: 92 },
+      { name: ".NET Core", level: 87 },
+      { name: "Node.js", level: 72 },
+      { name: "Microservices", level: 85 },
+    ]
+  },
+  {
+    label: "Frontend",
+    color: "violet",
+    skills: [
+      { name: "Angular", level: 88 },
+      { name: "TypeScript", level: 85 },
+      { name: "React", level: 74 },
+      { name: "Astro", level: 70 },
+    ]
+  },
+  {
+    label: "DevOps / Cloud",
+    color: "green",
+    skills: [
+      { name: "Docker", level: 90 },
+      { name: "Jenkins CI/CD", level: 80 },
+      { name: "Prometheus/Grafana", level: 75 },
+      { name: "Elasticsearch", level: 78 },
+    ]
+  },
+  {
+    label: "Data / AI",
+    color: "orange",
+    skills: [
+      { name: "Spring AI / RAG", level: 78 },
+      { name: "PostgreSQL / PGVector", level: 82 },
+      { name: "Redis", level: 76 },
+      { name: "GraphQL", level: 80 },
+    ]
+  }
+];
+
+const colorMap: Record<string, string> = {
+  cyan: "#00e5ff",
+  violet: "#7b2ff7",
+  green: "#39ff14",
+  orange: "#ff6b35"
+};
+---
+
+<section id="skills" class="py-40 bg-[#050508] relative overflow-hidden">
+
+  <!-- Background: Noise grid -->
+  <div class="absolute inset-0 opacity-[0.025] bg-[linear-gradient(rgba(0,229,255,0.4)_1px,transparent_1px),linear-gradient(90deg,rgba(0,229,255,0.4)_1px,transparent_1px)] bg-[size:80px_80px] pointer-events-none"></div>
+
+  <!-- Radial glows -->
+  <div class="absolute top-1/4 left-0 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-0 w-[400px] h-[400px] bg-violet-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="container mx-auto px-6 relative z-10">
+
+    <!-- Header -->
+    <div class="mb-40 reveal-section">
+      <div class="text-[10px] font-mono text-cyan-500 uppercase tracking-[0.5em] mb-4">System.Capabilities</div>
+      <h2 class="text-3xl md:text-5xl font-black font-syne uppercase tracking-tighter leading-none italic">
+        TECH <br/><span class="gradient-text-animated italic">ARSENAL</span>
+      </h2>
+    </div>
+
+    <!-- ── Skill Bars Grid ── -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-40">
+      {skillGroups.map((group) => (
+        <div class="skill-group reveal" data-color={colorMap[group.color]}>
+          <div class="flex items-center gap-4 mb-10">
+            <div class="w-2 h-8 rounded-full" style={`background-color: ${colorMap[group.color]}; box-shadow: 0 0 12px ${colorMap[group.color]}`}></div>
+            <span class="text-[10px] font-mono uppercase tracking-[0.5em] text-gray-500 font-black">{group.label}</span>
+          </div>
+
+          <div class="space-y-8">
+            {group.skills.map((skill) => (
+              <div class="skill-item" data-level={skill.level}>
+                <div class="flex justify-between mb-3">
+                  <span class="text-[11px] font-mono font-black uppercase tracking-widest text-gray-300">{skill.name}</span>
+                  <span class="skill-pct text-[11px] font-mono text-gray-600 tabular-nums">0%</span>
+                </div>
+                <div class="h-[3px] bg-white/5 rounded-full overflow-hidden relative">
+                  <div
+                    class="skill-bar h-full rounded-full w-0 transition-none relative"
+                    style={`background: linear-gradient(90deg, ${colorMap[group.color]}, ${colorMap[group.color]}88); box-shadow: 0 0 12px ${colorMap[group.color]}44`}
+                  ></div>
+                  <!-- Shimmer -->
+                  <div class="skill-shimmer absolute inset-y-0 w-12 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-12 opacity-0 rounded-full"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- ── Hexagonal Tech Logos (Icon Cluster) ── -->
+    <div class="reveal">
+      <div class="text-[10px] font-mono text-gray-700 uppercase tracking-[0.5em] mb-12 text-center font-black">Additional.Protocols</div>
+      <div id="tech-hex-grid" class="flex flex-wrap justify-center gap-4">
+        {[
+          { name: "PostgreSQL", icon: "devicon-postgresql-plain colored" },
+          { name: "Redis", icon: "devicon-redis-plain colored" },
+          { name: "Kafka", icon: "devicon-apachekafka-original text-white" },
+          { name: "MySQL", icon: "devicon-mysql-plain colored" },
+          { name: "Git", icon: "devicon-git-plain colored" },
+          { name: "Linux", icon: "devicon-linux-plain text-white" },
+          { name: "Kubernetes", icon: "devicon-kubernetes-plain colored" },
+          { name: "Keycloak", icon: "devicon-java-plain colored" },
+          { name: "Solidity", icon: "devicon-solidity-plain text-white" },
+          { name: "MongoDB", icon: "devicon-mongodb-plain colored" },
+          { name: "Blazor", icon: "devicon-dotnetcore-plain colored" },
+          { name: "Tailwind", icon: "devicon-tailwindcss-plain colored" },
+        ].map((t) => (
+          <div
+            class="hex-item group flex flex-col items-center justify-center w-24 h-24 rounded-2xl bg-[#0d0d14] border border-white/5 hover:border-cyan-500/30 hover:bg-cyan-500/5 cursor-default transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
+          >
+            <i class={`${t.icon} text-2xl mb-2 group-hover:scale-125 transition-transform`}></i>
+            <span class="text-[8px] font-mono text-gray-600 group-hover:text-gray-300 transition-colors uppercase tracking-widest font-black">{t.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Skill shimmer animation */
+  @keyframes shimmer-slide {
+    0% { transform: translateX(-3rem); opacity: 1; }
+    100% { transform: translateX(120%); opacity: 0; }
+  }
+  .skill-shimmer.active {
+    animation: shimmer-slide 0.8s ease-out forwards;
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    const skillGroups = document.querySelectorAll('.skill-group');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const group = entry.target;
+        const items = group.querySelectorAll('.skill-item');
+        items.forEach((item, i) => {
+          const level = parseInt(item.dataset.level);
+          const bar = item.querySelector('.skill-bar');
+          const pct = item.querySelector('.skill-pct');
+          const shimmer = item.querySelector('.skill-shimmer');
+
+          setTimeout(() => {
+            // Animate bar width
+            bar.style.transition = 'width 1.2s cubic-bezier(0.22, 1, 0.36, 1)';
+            bar.style.width = level + '%';
+
+            // Count up percentage
+            let current = 0;
+            const interval = setInterval(() => {
+              current = Math.min(current + Math.ceil(level / 40), level);
+              pct.textContent = current + '%';
+              pct.style.color = current >= level ? 'rgba(255,255,255,0.4)' : '#4b5563';
+              if (current >= level) clearInterval(interval);
+            }, 30);
+
+            // Shimmer after bar finishes
+            setTimeout(() => {
+              shimmer.classList.add('active');
+            }, 1200);
+
+          }, i * 150);
+        });
+        observer.unobserve(group);
+      });
+    }, { threshold: 0.3 });
+
+    skillGroups.forEach(g => observer.observe(g));
+  })();
+</script>
